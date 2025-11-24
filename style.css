@@ -1,0 +1,234 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+body {
+    background-color: #080c10;
+    background-image: radial-gradient(circle at center, #0d1a26 0%, #080c10 100%);
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+    min-height: 100vh;
+}
+
+.todo-container {
+    width: 90%;
+    max-width: 500px;
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 255, 136, 0.2);
+}
+
+h1 {
+    color: #0d1a26;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* --- FORM STYLING --- */
+#task-form {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.input-group {
+    display: flex;
+    margin-bottom: 10px;
+}
+
+#task-input {
+    flex-grow: 1;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 5px 0 0 5px;
+    font-size: 16px;
+}
+
+#task-description, #task-due-date {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    font-size: 16px;
+    resize: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+#task-form button {
+    background-color: #00ff88;
+    color: #000;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 0 5px 5px 0;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+#task-form button:hover {
+    background-color: #00e67a;
+    box-shadow: 0 0 5px #00ff88;
+}
+
+/* --- FILTER CONTROLS --- */
+.filter-controls {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.filter-controls button {
+    background: #e0e0e0;
+    color: #333;
+    border: none;
+    padding: 8px 15px;
+    margin: 0 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.filter-controls button.active {
+    background-color: #00aaff;
+    color: white;
+    box-shadow: 0 0 8px rgba(0, 170, 255, 0.7);
+}
+
+.filter-controls button:hover:not(.active) {
+    background-color: #d0d0d0;
+}
+
+/* --- TASK LIST STYLING --- */
+#task-list {
+    list-style: none;
+}
+
+#task-list li {
+    display: flex; 
+    flex-direction: column; 
+    padding: 15px;
+    margin-bottom: 10px;
+    background: #fcfcfc;
+    border-radius: 5px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s;
+}
+
+#task-list li:hover {
+    background: #f0f0f0; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.task-info {
+    display: flex; /* Flex container for title and date */
+    flex-grow: 1;
+    align-items: center;
+    margin-right: 10px;
+}
+
+.task-text {
+    font-size: 16px;
+    font-weight: bold;
+    margin-right: 15px;
+    word-break: break-word; 
+    overflow-wrap: break-word;
+}
+
+.task-date {
+    font-size: 12px;
+    color: #00aaff;
+    font-weight: 600;
+    flex-shrink: 0; /* Prevents date from shrinking */
+}
+
+#task-list li.completed .task-text {
+    text-decoration: line-through;
+    color: #888;
+}
+
+/* --- HOVER DETAILS --- */
+/* The description is hidden by default and shown on hover */
+.task-details {
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+    width: 100%;
+    overflow: hidden;
+    padding: 0 5px;
+    color: #333;
+    border-top: 1px solid transparent;
+}
+
+#task-list li:hover .task-details {
+    max-height: 200px; 
+    opacity: 1;
+    padding-top: 10px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.task-details p {
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.task-details span {
+    font-weight: normal;
+    color: #0d1a26;
+}
+
+/* --- INLINE EDITING STYLING --- */
+.editable-title.editing-active, .editable-description.editing-active {
+    border: 1px solid #00aaff;
+    background-color: #f0f8ff;
+    padding: 1px 3px;
+    outline: none;
+    border-radius: 3px;
+    color: #0d1a26;
+}
+
+.controls {
+    display: flex;
+    flex-shrink: 0;
+}
+
+.controls button {
+    margin-left: 8px;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.delete-btn {
+    background-color: #ff3355;
+    color: white;
+}
+
+.edit-btn {
+    background-color: #00aaff;
+    color: white;
+}
+
+.complete-btn {
+    background-color: #ffaa00;
+    color: white;
+}
